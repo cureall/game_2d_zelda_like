@@ -1,0 +1,52 @@
+# 全局设置（配置驱动）：窗口、帧率、键位、数值调参
+window:
+  width: 960
+  height: 640
+  title: 2D Zelda-like - Phase 1 Demo
+
+fps: 60
+tile_size: 32
+
+# 键位：对应 pygame 键常量名去掉 K_ 前缀（W / A / S / D / UP / SPACE ...），每个动作可绑定多个键
+keys:
+  up: [W, UP]
+  down: [S, DOWN]
+  left: [A, LEFT]
+  right: [D, RIGHT]
+  attack: [J, SPACE]
+  jump: [K]
+  restart: [R]
+
+player:
+  width: 22
+  height: 26
+  speed: 200          # px/s
+  attack_damage: 34   # 木桩怪 100 血 -> 3 刀
+  attack_reach: 30    # 判定框从身体边缘沿朝向伸出的长度
+  attack_width: 44    # 判定框垂直于朝向的宽度
+  windup: 0.05        # 出刀前摇（秒）
+  active: 0.09        # 判定生效时长（秒）
+  recovery: 0.18      # 收招后摇（秒）
+  # 跳跃：朝当前朝向固定距离一跳，起跳时校验路径与落点（规则见 CLAUDE.md「地形与跳跃」）
+  jump_distance: 80   # 跳跃位移（px）。约束：身体尺寸+32 <= 本值 < 身体尺寸+64 -> 1 格宽能跳过、2 格宽跳不过
+  jump_duration: 0.45 # 跳跃耗时（秒）。起跳 -> 滞空 -> 落地要肉眼可辨
+  jump_height: 28     # 最高点离地高度（px，仅渲染）
+
+enemy:
+  dummy:
+    width: 26
+    height: 30
+    hp: 100
+    hit_flash: 0.12       # 受击闪白（秒）
+    knockback_speed: 220  # 受击击退速度 px/s
+    knockback_time: 0.10  # 击退持续（秒）
+    death_linger: 0.45    # 死亡后淡出（秒）
+
+hud:
+  help_lines:
+    - "WASD / 方向键  移动"
+    - "J / 空格  挥砍"
+    - "K  跳跃（可越过 1 格宽的河流/坑）"
+    - "R  重新开始"
+  victory_text: "木桩怪被击败了！"
+  victory_sub: "按 R 再来一次"
